@@ -1,0 +1,16 @@
+{
+  "name": "magefan-plugins",
+  "owner": {
+    "name": "Magefan LLC",
+    "email": "info@magefan.com"
+  },
+  "plugins": [
+    {
+      "name": "magento2-manager",
+      "source": "./",
+      "description": "Manage Magento 2 stores via REST API: products, orders, customers, CMS, Magefan Blog, coupons",
+      "version": "0.2.0",
+      "license": "MIT"
+    }
+  ]
+}
