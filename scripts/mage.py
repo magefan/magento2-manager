@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Magefan LLC
+# Licensed under the Open Software License version 3.0
 """Magento 2 REST client used by the magento2-manager plugin (Python stdlib only).
 
 Profiles live in ~/.config/m2-manager/profiles.json. One profile = one store + one token,

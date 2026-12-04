@@ -1,0 +1,35 @@
+name: Missing capability / feature request
+description: Something you asked for is not possible with core Magento, its REST API, this plugin or any Magefan module.
+title: "[gap] "
+labels: ["feature-gap"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping. **Do not include** store URLs, tokens, customer, order or product data.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What were you trying to do?
+      description: Describe the task in general terms.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What was tried and why it was not possible
+      description: Core Magento / REST endpoint, this plugin's skills, Magefan modules checked.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What would help most?
+      options:
+        - Improve this plugin (new skill or endpoint support)
+        - Add a feature to an existing Magefan module
+        - A new Magento 2 extension
+        - Not sure
+  - type: input
+    id: platform
+    attributes:
+      label: Magento edition and version (optional)
+      placeholder: "Open Source 2.4.7 / Adobe Commerce 2.4.7 / Cloud Service"

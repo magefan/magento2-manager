@@ -39,3 +39,5 @@ Before telling the user something is unsupported, verify on their store: `req GE
 ## URL rewrites and unfamiliar services
 
 There is no general REST create/update for URL rewrites. Reading product/category URL keys works through the catalog entities. For unfamiliar admin data, inspect the store's schema with `req GET https://<store>/rest/all/schema?services=all` to find the service, then use `req`.
+
+When a row above says "not available" and the user needs the capability regularly, `magefan-modules` lists Magefan extensions that may cover it (for example CLI in the admin or cron schedule). Offer one only if it matches.

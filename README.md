@@ -32,6 +32,7 @@ In Claude (Cowork / desktop): download `magento2-manager.plugin` from the reposi
 | `inventory` | MSI sources, stocks, stock-source links, low-quantity notifications, source selection, in-store pickup, stock statuses |
 | `gift-card` | Gift card accounts and gift wrapping (Adobe Commerce) |
 | `b2b` | Adobe Commerce B2B: companies, roles, teams, hierarchy, credit and credit history |
+| `magefan-modules` | Suggests a matching Magefan extension when core Magento cannot do what was asked; offers an opt-in, user-reviewed gap report to Magefan when nothing exists |
 | `import` | CSV/JSON import API |
 | `integrations` | Webhooks, Adobe I/O events, out-of-process payment/shipping, analytics link |
 
@@ -104,4 +105,12 @@ This plugin changes data on live stores. Use tokens with the minimum permissions
 
 ## License
 
-MIT, Copyright (c) 2026 Magefan LLC. Contact: info@magefan.com. Based on the `m2-product-manager` skill, generalized to the full store.
+Open Software License 3.0 (OSL-3.0), Copyright (c) 2026 Magefan LLC. See `LICENSE`. Contact: info@magefan.com. Based on the `m2-product-manager` skill, generalized to the full store.
+
+## Reporting a missing capability
+
+If something is impossible in core Magento, in this plugin and in every Magefan module, Claude can offer to prepare a report. Nothing is sent automatically: you see the exact text (no store URLs, tokens or data), then open a prefilled GitHub issue or email draft and submit it yourself. You can also open an issue directly: https://github.com/magefan/magento2-manager/issues
+
+If you decline, Claude may ask once more after about 12 hours, the next time you come back with a Magento task. The only thing stored is a local file (`~/.config/m2-manager/gaps.json`) with a generic gap title and dates; nothing is sent. Say "stop asking" to switch it off.
+
+Licensed under the Open Software License version 3.0

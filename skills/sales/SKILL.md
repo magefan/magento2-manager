@@ -39,7 +39,7 @@ All are POST unless noted, and all require approval and `--yes`.
 - **Ship (details in `shipments`):** `POST /V1/order/{id}/ship` `{"items":[{"order_item_id":55,"qty":1}],"notify":true,"tracks":[{"track_number":"1Z999","title":"UPS","carrier_code":"ups"}]}`. Omit `items` to ship everything. Get `order_item_id` from the order's `items`. Carrier codes: use `custom` with a `title` if unsure.
 - **Refund (credit memo):** `POST /V1/order/{id}/refund` `{"items":[{"order_item_id":55,"qty":1}],"notify":false,"arguments":{"shipping_amount":0,"adjustment_positive":0,"adjustment_negative":0}}`. Refunds can return real money; state the amount and items and get explicit approval. Online refunds go through the payment gateway.
 - **Resend order email:** `POST /V1/orders/{id}/emails` (customer-visible; confirm).
-- **Edit order fields directly:** `POST /V1/orders` with `{"entity":{"entity_id":123,"status":"processing"}}` overrides state without the normal workflow (no payment, stock or email side effects). Avoid unless the user insists, and warn them it bypasses Magento's checks.
+- **Edit order fields directly:** `POST /V1/orders` with `{"entity":{"entity_id":123,"status":"processing"}}` overrides state without the normal workflow (no payment, stock or email side effects). Avoid unless the user insists, and warn them it bypasses Magento's checks. If the user wants to edit placed orders properly (items, methods), see `magefan-modules` (Order Editor).
 
 ## Invoices and credit memos
 
