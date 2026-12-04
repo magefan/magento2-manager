@@ -1,11 +1,11 @@
 ---
-name: magento-catalog
-description: Manage Magento 2 catalog over REST — find, view, create, update and delete products (name, price, status, visibility, attributes, stock/qty, images, configurables) and manage categories and product-to-category assignments. Use for requests like "change the price of SKU X", "find products without images", "disable all products in category 5", "add a new simple product", "set qty to 0", "create a category", "move products to another category".
+name: catalog
+description: Manage the Magento 2 catalog over REST — products (price, status, attributes, stock/qty, images), categories, product attributes and attribute sets, configurable/bundle/grouped/downloadable products, tier and special prices, related/upsell/cross-sell links, custom options, and Adobe Commerce shared catalogs. Use for requests like "change the price of SKU X", "find products without images", "disable all products in category 5", "add a new simple product", "set qty to 0", "create a category", "move products to another category", "create an attribute", "add an attribute to a set", "set tier prices", "create a bundle or grouped product", "add related products", "assign products to a shared catalog".
 ---
 
-# Magento catalog: products and categories
+# Magento catalog: products, categories, attributes, types, pricing, shared catalogs
 
-Read `magento-api-basics` first for profiles, the `--yes` dry-run rule, store scope and errors. Set `M="${CLAUDE_PLUGIN_ROOT}/scripts/mage.py"`.
+Read `api-basics` first for profiles, the `--yes` dry-run rule, store scope and errors. Set `M="${CLAUDE_PLUGIN_ROOT}/scripts/mage.py"`.
 
 Extra safety for the catalog: confirm before any price change, before touching more than ~5 products, and before any store-view-scope write. Back up first for bulk edits (`search ... --all-pages > ~/magento-backup-<date>.json`).
 
@@ -81,3 +81,14 @@ python3 $M -p shop search name like "%sale%" -e /V1/categories/list
 - `404 "The product that was requested doesn't exist"` — wrong SKU (case, spaces) or wrong store.
 - 401/403 on MSI source items — the integration lacks `Magento_InventoryApi::source`; fall back to legacy `/V1/stockItems/{sku}` and tell the user which resource to tick.
 - A price or stock change not showing on the storefront — indexers set to "Update by Schedule" or full-page cache; tell the user rather than re-sending the write.
+
+## More catalog topics (read the reference file when the task needs it)
+
+| Task | Read |
+|---|---|
+| Create/change attributes, options, attribute sets, groups; assign attributes to sets | `references/attributes.md` |
+| Configurable, bundle, grouped, downloadable, virtual, gift card products | `references/product-types.md` |
+| Tier prices, special prices, cost, related/upsell/cross-sell links, custom options | `references/pricing-links-options.md` |
+| Shared catalogs (Adobe Commerce B2B): products, categories, companies | `references/shared-catalogs.md` |
+
+The reference files live next to this skill; open them with the Read tool from this skill's folder.

@@ -1,11 +1,11 @@
 ---
-name: magento-customers
+name: customers
 description: Manage Magento 2 customers over REST — search and view customers, create and update accounts, manage addresses and customer groups, and delete customers. Use for requests like "find the customer with email X", "change this customer's group", "create a wholesale customer", "update a customer's phone or address", "list customers who signed up this month".
 ---
 
 # Magento customers
 
-Read `magento-api-basics` first for profiles, the `--yes` dry-run rule, store scope and errors. Set `M="${CLAUDE_PLUGIN_ROOT}/scripts/mage.py"`. Use `--store all`.
+Read `api-basics` first for profiles, the `--yes` dry-run rule, store scope and errors. Set `M="${CLAUDE_PLUGIN_ROOT}/scripts/mage.py"`. Use `--store all`.
 
 Customer records are personal data. Prefer a read-only profile for lookups, return only the fields the task needs, and never pile bulk emails/addresses into a summary or a file the user did not ask for.
 
@@ -34,9 +34,18 @@ All writes need approval and `--yes`.
 
 - **Delete a single address:** `DELETE /V1/addresses/{addressId}` (listed in Adobe's REST reference; confirm the address id belongs to the right customer first). Prefer this over rewriting the whole `addresses` array when you only need to remove one.
 - **Default billing/shipping:** set `default_billing` / `default_shipping` on the address object inside the customer PUT, using the replace-the-whole-list rule above.
-- **B2B company addresses** are separate: see `magento-b2b` (`PUT /V1/company-address/{id}`).
+- **B2B company addresses** are separate: see `b2b` (`PUT /V1/company-address/{id}`).
 
 After a change, re-read the customer to verify.
+
+## Attribute metadata
+
+What fields exist on customers and addresses, including custom attributes and their option ids (check before setting a custom attribute).
+
+- `GET /V1/attributeMetadata/customer` (all), `GET /V1/attributeMetadata/customer/attribute/{code}`
+- `GET /V1/attributeMetadata/customerAddress` (and `/attribute/{code}`)
+- Validate data before saving: `PUT /V1/customers/validate` with a customer body returns validation errors without saving (use `--read`).
+- Resend/confirm account: `POST /V1/customers/confirm`; single address `GET /V1/customers/addresses/{addressId}`.
 
 ## Wishlist
 

@@ -17,14 +17,23 @@ In Claude (Cowork / desktop): download `magento2-manager.plugin` from the reposi
 
 | Skill | Handles |
 |---|---|
-| `magento-api-basics` | Connecting stores and tokens, store scope, search filters, safety rules, errors |
-| `magento-catalog` | Products (price, status, attributes, stock, images, configurables) and categories |
-| `magento-sales` | Orders, comments, hold/cancel, invoices, shipments with tracking, credit memos, payment data on orders |
-| `magento-customers` | Customers, addresses, customer groups (wishlist limits explained) |
-| `magento-carts-payments` | Carts, items, coupons, gift cards on carts, shipping, payment methods |
-| `magento-content` | CMS pages and blocks, Magefan Blog posts/categories/tags/comments |
-| `magento-store-admin` | Stores/websites/views (read), cart price rules and coupons, tax, inventory sources, gift card accounts, bulk status, modules, and what REST cannot do |
-| `magento-b2b` | Adobe Commerce B2B: companies, roles, credit, negotiable quotes |
+| `api-basics` | Connecting stores and tokens, store scope, search filters, safety rules, errors |
+| `catalog` | Products, categories, attributes and attribute sets, configurable/bundle/grouped/downloadable products, tier and special prices, product links, custom options, shared catalogs |
+| `sales` | Orders, comments, hold/cancel, invoices, credit memos, order items, transactions |
+| `shipments` | Shipments, tracking numbers, shipment comments |
+| `returns` | Adobe Commerce returns (RMA) |
+| `customers` | Customers, addresses, groups, attribute metadata (wishlist limits explained) |
+| `cart` | Carts, items, coupons (incl. multiple coupons), shipping, payment methods, negotiable quotes and templates |
+| `content` | CMS pages and blocks |
+| `blog` | Magefan Blog posts, categories, tags and comments |
+| `stores` | Websites, store groups, store views, config and module list (read), and what REST cannot do for admin objects |
+| `price-rules` | Cart price rules and coupon codes; catalog price rules where the API exists |
+| `tax` | Tax classes, rates and rules |
+| `inventory` | MSI sources, stocks, stock-source links, low-quantity notifications, source selection, in-store pickup, stock statuses |
+| `gift-card` | Gift card accounts and gift wrapping (Adobe Commerce) |
+| `b2b` | Adobe Commerce B2B: companies, roles, teams, hierarchy, credit and credit history |
+| `import` | CSV/JSON import API |
+| `integrations` | Webhooks, Adobe I/O events, out-of-process payment/shipping, analytics link |
 
 ## Object coverage
 
@@ -33,14 +42,21 @@ In Claude (Cowork / desktop): download `magento2-manager.plugin` from the reposi
 | Customer, Customer Address | Full (address delete by id; edits through the customer record) |
 | Order, Invoice, Credit Memo | Read, comment, hold, cancel, invoice, ship, refund, email |
 | Product, Category | Full |
-| Cart | Read, build on behalf of a customer; placing orders needs the customer's own token, so not supported |
+| Cart | Read, build on behalf of a customer; placing an order with an admin token is unverified (see the cart skill) |
 | Payment | Read payment data and available methods; settings are not available over REST |
-| Company, Negotiable Quote | Adobe Commerce B2B only |
-| Gift Card Account | Account level, Adobe Commerce (documented for Cloud Service; check your version) |
+| Company, Team, Hierarchy, Credit, Negotiable Quote and Template, Shared Catalog | Adobe Commerce B2B only |
+| Shipment, Tracking | Read, create, tracks, comments |
+| Returns (RMA) | Adobe Commerce only |
+| Product attributes, attribute sets, tier prices, product links, bundle/grouped/downloadable/configurable | Full |
+| Import | CSV/JSON import API |
+| Webhooks, Events, OOPE | Adobe Commerce (mostly Cloud Service) |
+| Gift Card Account, Gift Wrapping | Account level, Adobe Commerce (documented for Cloud Service; check your version) |
 | Wishlist | No core REST API; skill explains how to check for a module |
 | CMS Page, CMS Block | Full |
+| Magefan Blog (posts, categories, tags, comments) | Full, when the Magefan Blog module is installed |
 | Store, Store Group, Store Website | Read only (no core REST writes) |
 | Tax Rule, Sales Rule (and coupons) | Full |
+| Catalog Price Rule | No core REST; documented for Adobe Commerce as a Cloud Service only |
 | Bulk Action | Status and async bulk calls |
 | Module | Read the module list |
 | Admin User, Integration, System Configuration, Email Template | Not available in core REST; skills say what to do instead. System config and custom email templates exist for Adobe Commerce as a Cloud Service only |

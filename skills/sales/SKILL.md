@@ -1,11 +1,11 @@
 ---
-name: magento-sales
+name: sales
 description: Look up and manage Magento 2 orders over REST — search and view orders, add order comments, cancel, hold/unhold, create invoices, shipments with tracking, and credit memos (refunds), capture or void invoices, email documents, and read invoices/shipments/credit memos and order payment data. Use for requests like "show today's orders", "find orders for this email", "ship order 100000123", "invoice this order", "cancel order X", "refund order Y", "orders stuck in pending".
 ---
 
 # Magento sales: orders, invoices, shipments, refunds
 
-Read `magento-api-basics` first for profiles, the `--yes` dry-run rule, store scope and errors. Set `M="${CLAUDE_PLUGIN_ROOT}/scripts/mage.py"`. Use `--store all`.
+Read `api-basics` first for profiles, the `--yes` dry-run rule, store scope and errors. Set `M="${CLAUDE_PLUGIN_ROOT}/scripts/mage.py"`. Use `--store all`.
 
 Orders carry money and customer data. Prefer a read-only profile for lookups and reports. Every state-changing call below (cancel, invoice, ship, refund, comment) needs the user's approval of the exact order and amounts.
 
@@ -36,7 +36,7 @@ All are POST unless noted, and all require approval and `--yes`.
 - **Hold / unhold:** `POST /V1/orders/{id}/hold`, `POST /V1/orders/{id}/unhold`
 - **Cancel:** `POST /V1/orders/{id}/cancel` — only for orders with nothing invoiced; for invoiced orders use a credit memo.
 - **Invoice:** `POST /V1/order/{id}/invoice` `{"capture":true,"notify":false}`. For a partial invoice add `"items":[{"order_item_id":55,"qty":1}]`. Capturing charges the customer's payment method; make that explicit when asking for approval.
-- **Ship:** `POST /V1/order/{id}/ship` `{"items":[{"order_item_id":55,"qty":1}],"notify":true,"tracks":[{"track_number":"1Z999","title":"UPS","carrier_code":"ups"}]}`. Omit `items` to ship everything. Get `order_item_id` from the order's `items`. Carrier codes: use `custom` with a `title` if unsure.
+- **Ship (details in `shipments`):** `POST /V1/order/{id}/ship` `{"items":[{"order_item_id":55,"qty":1}],"notify":true,"tracks":[{"track_number":"1Z999","title":"UPS","carrier_code":"ups"}]}`. Omit `items` to ship everything. Get `order_item_id` from the order's `items`. Carrier codes: use `custom` with a `title` if unsure.
 - **Refund (credit memo):** `POST /V1/order/{id}/refund` `{"items":[{"order_item_id":55,"qty":1}],"notify":false,"arguments":{"shipping_amount":0,"adjustment_positive":0,"adjustment_negative":0}}`. Refunds can return real money; state the amount and items and get explicit approval. Online refunds go through the payment gateway.
 - **Resend order email:** `POST /V1/orders/{id}/emails` (customer-visible; confirm).
 - **Edit order fields directly:** `POST /V1/orders` with `{"entity":{"entity_id":123,"status":"processing"}}` overrides state without the normal workflow (no payment, stock or email side effects). Avoid unless the user insists, and warn them it bypasses Magento's checks.
@@ -71,3 +71,10 @@ After each action re-read the order (`status`, `state`, `total_invoiced`, `total
 - `403` on orders — token lacks `Magento_Sales::sales` (and children such as `Magento_Sales::actions_ship`, `actions_invoice`, `creditmemo`). Tell the user which one to enable, or use another profile.
 - Orders list is empty but the admin shows orders — check `--store`; use `all`, and confirm the profile points at the right store.
 - Customer personal data (emails, addresses, phone numbers) appears in orders. Share only what the task needs and do not paste bulk personal data into summaries.
+
+## Order items and transactions
+
+- Order items alone: `GET /V1/orders/items?searchCriteria[...]` (filter by `order_id`, `sku`, `product_id`); useful for "which orders contain SKU X" without loading whole orders. Item fields (`qty_ordered`, `qty_shipped`, `qty_invoiced`, `qty_refunded`, `price`, `row_total`) show what is still open.
+- Order item by id: `GET /V1/orders/items/{id}`.
+- Payment transactions: `GET /V1/transactions?searchCriteria[...]` and `GET /V1/transactions/{id}` (filter by `order_id`, `txn_id`); read-only, for gateway ids and capture/refund history. Do not print card or token data.
+- Shipments, tracking numbers and shipment emails are in `shipments`; returns in `returns`.

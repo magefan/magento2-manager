@@ -1,11 +1,11 @@
 ---
-name: magento-api-basics
+name: api-basics
 description: Shared foundation for working with a Magento 2 / Adobe Commerce store over REST — connecting stores and access tokens, picking the right profile, store scope, searchCriteria filters, safety rules and error handling. Use when the user wants to connect or add a Magento store, switch store or token, call any Magento REST endpoint, or hits a 401/403/404 from the Magento API. Other magento-* skills build on this one.
 ---
 
 # Magento REST basics
 
-All Magento work in this plugin goes through one client script. Read this skill first whenever you touch a Magento store; the resource skills (catalog, sales, customers, content, store-admin) assume it.
+All Magento work in this plugin goes through one client script. Read this skill first whenever you touch a Magento store; the resource skills (catalog, sales, shipments, returns, customers, cart, content, blog, stores, price-rules, tax, inventory, gift-card, b2b, import, integrations) assume it.
 
 ```bash
 M="${CLAUDE_PLUGIN_ROOT}/scripts/mage.py"
@@ -63,6 +63,10 @@ List endpoints differ per resource: `/V1/products`, `/V1/orders`, `/V1/customers
 
 For unfamiliar endpoints, check the store's own API schema. `req` accepts a full URL: `req GET https://shop.example.com/rest/all/schema?services=catalogProductRepositoryV1` (the same URL without `services` lists the available service names).
 
+## Bulk operations
+
+Async bulk requests (`POST /rest/all/async/bulk/V1/...`, using `--raw-prefix`) return a `bulk_uuid`. Check progress with `GET /V1/bulk/{uuid}/status` and details with `GET /V1/bulk/{uuid}/detailed-status`. If nothing moves, the message-queue consumers or cron are not running on the server; tell the user.
+
 ## Errors
 
 - `401` with a valid token — Bearer-for-integration setting is off (see above), or the token was revoked.
@@ -72,4 +76,4 @@ For unfamiliar endpoints, check the store's own API schema. `req` accepts a full
 - `HTML` or non-JSON responses — wrong base URL, a maintenance page, or a WAF/Cloudflare block on the REST path.
 - `429` / timeouts on big loops — slow down, use smaller pages, or use the async bulk API (`--raw-prefix /rest/all/async/bulk`, needs queue consumers running).
 
-For Magefan Blog or other third-party modules, confirm the module exists first: `req GET /V1/modules` (needs the `Magento_Backend::all` resource) or just try a read call and treat 404 as "not installed".
+For the Magefan Blog (`blog` skill) or other third-party modules, confirm the module exists first: `req GET /V1/modules` (needs the `Magento_Backend::all` resource) or just try a read call and treat 404 as "not installed".

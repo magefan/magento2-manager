@@ -1,6 +1,6 @@
 {
   "name": "magento2-manager",
-  "version": "0.2.0",
+  "version": "0.5.0",
   "description": "Manage Magento 2 / Adobe Commerce stores through the REST API with admin access tokens: products, categories, orders, customers, CMS pages and blocks, Magefan Blog, coupons and other store data. Supports multiple stores and multiple tokens with different permissions.",
   "author": {
     "name": "Magefan LLC",
