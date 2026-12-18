@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "magento2-manager",
-      "source": "./",
+      "source": "./full",
       "description": "Manage Magento 2 stores via REST API: products, orders, customers, CMS, Magefan Blog, coupons",
       "version": "0.5.5",
       "license": "OSL-3.0"

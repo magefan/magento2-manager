@@ -9,7 +9,7 @@ All Magento work in this plugin goes through one client script. Read this skill 
 
 ```bash
 M="${CLAUDE_PLUGIN_ROOT}/scripts/mage.py"
-# If CLAUDE_PLUGIN_ROOT is empty: M=$(find / -path '*magento2-manager/scripts/mage.py' 2>/dev/null | head -1)
+# If CLAUDE_PLUGIN_ROOT is empty: M=$(find / -path '*/scripts/mage.py' 2>/dev/null | head -1)
 
 python3 $M profiles                                   # configured stores + tokens (never prints tokens)
 python3 $M -p shop ping                               # verify URL + token, list store views

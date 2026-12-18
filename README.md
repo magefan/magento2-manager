@@ -68,7 +68,7 @@ In Claude (Cowork / desktop): download `magento2-manager.plugin` from the reposi
 2. On Magento 2.4.4+ enable **Stores → Configuration → Services → OAuth → Consumer Settings → Allow OAuth Access Tokens to be used as standalone Bearer tokens**.
 3. Put the token somewhere only you control, and register the store. Either:
    - set an environment variable (for example `SHOP_ADMIN_TOKEN`) and run
-     `python3 scripts/mage.py add-profile shop-admin --url https://shop.example.com --token-env SHOP_ADMIN_TOKEN`
+     `python3 full/scripts/mage.py add-profile shop-admin --url https://shop.example.com --token-env SHOP_ADMIN_TOKEN`
    - or save the token alone in a file and use `--token-file ~/.config/m2-manager/shop-admin.token`.
    Add `--readonly` for tokens that must never write.
 4. Ask Claude to run `ping` on the profile to verify.

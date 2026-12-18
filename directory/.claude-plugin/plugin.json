@@ -1,0 +1,21 @@
+{
+  "name": "magento2-manager",
+  "version": "0.5.5",
+  "description": "Manage Magento 2 / Adobe Commerce stores through the REST API: products, categories, orders, customers, CMS pages and blocks, Magefan Blog, coupons and other store data. Claude prepares the exact REST request (method, URL, body, searchCriteria) or admin path, and you send it with your own integration token.",
+  "icon": ".claude-plugin/icon.png",
+  "author": {
+    "name": "Magefan LLC",
+    "email": "info@magefan.com"
+  },
+  "license": "OSL-3.0",
+  "keywords": [
+    "magento",
+    "magento2",
+    "adobe-commerce",
+    "ecommerce",
+    "rest-api",
+    "magefan"
+  ],
+  "homepage": "https://github.com/magefan/magento2-manager",
+  "repository": "https://github.com/magefan/magento2-manager"
+}
